@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Data — never commit CVs or the DB
+backend/data/
+backend/credentials/
+
+# Environment
+.env
+!.env.example
+
+# Node
+node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ChromaDB
+*.sqlite3
+chroma.sqlite3
+
+# Claude Code internal
+.claude/

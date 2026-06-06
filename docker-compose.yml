@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cv-screener-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/credentials:/app/credentials:ro
+    env_file:
+      - ./backend/.env
+    environment:
+      - CV_STORAGE_PATH=/app/data/cvs
+      - CHROMA_DB_PATH=/app/data/chromadb
+      - SQLITE_DB_PATH=/app/data/screener.db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cv-screener-frontend
+    restart: unless-stopped
+    ports:
+      - "4173:4173"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_BASE=http://backend:8000
+
+networks:
+  default:
+    name: cv-screener-net
