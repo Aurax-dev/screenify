@@ -28,3 +28,7 @@ chroma.sqlite3
 
 # Claude Code internal
 .claude/
+
+# Python wheels and logs
+*.whl
+*.log
